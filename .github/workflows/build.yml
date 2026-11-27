@@ -17,6 +17,9 @@ jobs:
           java-version: 17
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+      - name: Clean old files
+        run: |
+          rm -rf android node_modules package-lock.json package.json capacitor.config.json
       - name: Install Capacitor
         run: |
           npm init -y
